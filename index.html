@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+
+    <!--
+      Privacy lock: this page may only load files from, and connect to, the
+      site it came from. The browser itself enforces "nothing leaves your
+      device", including MediaPipe's usage metrics (see README → Privacy).
+      blob: and data: are local-only (used when loading 3D models).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+
+    <meta name="theme-color" content="#05070c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Add to Home Screen: opens without browser toolbars (the only way to go full screen on iPhone) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Holopane" />
+    <meta name="description" content="Holopane: your screen becomes a window into a 3D world. Move your head to look around, drag to fly." />
+    <!-- Link previews (LinkedIn, Slack, iMessage, X). If you fork this, change the two URLs to your own site. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Holopane" />
+    <meta property="og:title" content="Holopane · Your screen is a window" />
+    <meta property="og:description" content="Move your head and look around a 3D scene as if through a window. Runs in the browser with on-device face tracking. Open source." />
+    <meta property="og:url" content="https://andyfreire.github.io/holopane/" />
+    <meta property="og:image" content="https://andyfreire.github.io/holopane/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Holopane: a 3D dining room seen through a laptop screen as if it were a window" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Holopane · Your screen is a window</title>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="A 3D room seen through your screen"></canvas>
+
+    <!-- Small mirrored camera preview. iOS also needs the video on the page to keep delivering frames. -->
+    <video id="video" class="cam-thumb" playsinline muted autoplay hidden></video>
+
+    <section id="intro" class="intro">
+      <h1>Holopane</h1>
+      <p>Your screen is a window into a 3D scene. Turn on the camera, then move your head to look inside. Drag to fly the window around.</p>
+      <p class="fine">
+        Your camera stays on this device. Frames are processed in your browser and never uploaded.
+      </p>
+      <p id="in-app-warning" class="fine warn" hidden>
+        You're in an app's built-in browser, which often blocks the camera. Open this page in Safari or Chrome, or use
+        tilt instead.
+      </p>
+      <p id="error" class="fine error" role="alert" hidden></p>
+      <button id="start" class="primary" type="button">Start camera</button>
+      <button id="fallback" type="button">Use the mouse instead</button>
+      <p class="fine tip">Sit how you normally would: that becomes straight on. Then close one eye, and the depth really pops.</p>
+    </section>
+
+    <p id="credit" class="credit"></p>
+
+    <footer class="hud">
+      <span id="hud-status"></span>
+      <span class="hud-actions">
+        <select id="scene-picker" aria-label="Scene"></select>
+        <button id="view-mode" type="button" hidden title="Switch how this model is shown">View</button>
+        <input id="file" type="file" accept=".glb,model/gltf-binary" hidden />
+        <button id="reset-view" type="button" hidden title="Back to the starting view (or double-click)">Reset view</button>
+        <button id="comfort-toggle" type="button" hidden aria-expanded="false" aria-controls="comfort">Comfort</button>
+        <button id="recenter" type="button" hidden title="Make where you are now the straight-on view (R)">Recenter</button>
+        <button id="fullscreen" type="button" hidden>Full screen</button>
+        <a href="debug.html">Debug</a>
+      </span>
+    </footer>
+
+    <div id="drop-hint" class="drop-hint" hidden>Drop a .glb file to view it</div>
+
+    <section id="comfort" class="comfort" hidden aria-label="Comfort settings">
+      <label title="How calm the view is versus how quickly it follows your head. Turn it up if the view shimmers or feels uneasy.">
+        <span>Steadiness</span>
+        <input id="steady" type="range" min="0" max="100" step="5" />
+        <output id="steady-value"></output>
+      </label>
+      <label title="How much leaning toward or away from the screen changes the view (100% = physically exact).">
+        <span>Depth</span>
+        <input id="depth" type="range" min="0" max="100" step="5" />
+        <output id="depth-value"></output>
+      </label>
+      <p class="fine">Feeling uneasy? Raise Steadiness, lower Depth, and keep the room well lit.</p>
+    </section>
+
+    <section id="install-tip" class="intro install-tip" hidden>
+      <h2>Full screen on iPhone</h2>
+      <p>iPhone browsers can't hide their toolbars for a web page. To get the full screen:</p>
+      <ol>
+        <li>Tap <strong>Share</strong> (the square with an arrow).</li>
+        <li>Choose <strong>Add to Home Screen</strong>.</li>
+        <li>Open <strong>Holopane</strong> from your home screen.</li>
+      </ol>
+      <button id="install-close" class="primary" type="button">Got it</button>
+    </section>
+
+    <script type="module" src="/demo/main.js"></script>
+  </body>
+</html>

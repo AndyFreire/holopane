@@ -1,0 +1,247 @@
+:root {
+  color-scheme: dark;
+  --bg: #05070c;
+  --panel: rgba(17, 22, 34, 0.88);
+  --line: #2a3142;
+  --text: #e8ebf2;
+  --muted: #9aa3b5;
+  --accent: #5eead4;
+  --accent-ink: #062521;
+  --warn: #facc15;
+  --error: #f87171;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  /* stop the page from scrolling or zooming while you drag to look around */
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cam-thumb {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(44px, calc(env(safe-area-inset-bottom) + 36px));
+  width: 72px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  transform: scaleX(-1); /* mirror, like a selfie view */
+  opacity: 0.85;
+  background: #000;
+}
+
+.intro {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100% - 32px));
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.intro p {
+  margin: 0;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.error {
+  color: var(--error);
+}
+
+.tip {
+  text-align: center;
+}
+
+button,
+.hud a {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.primary {
+  padding: 13px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  flex-wrap: wrap;
+  padding: 6px max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.hud select {
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 6px;
+  max-width: 11rem;
+}
+
+.comfort {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(max(6px, env(safe-area-inset-bottom)) + 40px);
+  width: min(300px, calc(100% - 20px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.comfort label {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 2.6rem;
+  align-items: center;
+  gap: 8px;
+}
+
+.comfort input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.comfort output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.comfort p {
+  margin: 0;
+}
+
+.install-tip h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.install-tip ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 4px;
+}
+
+.credit {
+  position: fixed;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: calc(max(6px, env(safe-area-inset-bottom)) + 34px);
+  margin: 0;
+  max-width: min(70ch, 70vw);
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.45); /* readable over light scenes too */
+  pointer-events: none;
+}
+
+.credit:empty {
+  display: none;
+}
+
+.drop-hint {
+  position: fixed;
+  inset: 16px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 18px;
+  background: rgba(5, 7, 12, 0.6);
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.hud button,
+.hud a {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+[hidden] {
+  display: none !important;
+}

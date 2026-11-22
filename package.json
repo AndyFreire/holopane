@@ -1,0 +1,66 @@
+{
+  "name": "holopane",
+  "version": "0.1.0",
+  "description": "Turn any screen into a window: head-coupled perspective for the web, using on-device face tracking. Works with Three.js or any WebGL engine.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andrew Freire",
+  "homepage": "https://andyfreire.github.io/holopane/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndyFreire/holopane.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AndyFreire/holopane/issues"
+  },
+  "keywords": [
+    "three",
+    "threejs",
+    "head-tracking",
+    "head-coupled-perspective",
+    "off-axis-projection",
+    "parallax",
+    "3d",
+    "hologram",
+    "mediapipe",
+    "face-tracking",
+    "webgl"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./three": "./lib/three.js"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "setup": "node scripts/setup-assets.mjs",
+    "predev": "npm run setup",
+    "dev": "vite",
+    "predev:phone": "npm run setup",
+    "dev:phone": "vite --host --mode phone",
+    "prebuild": "npm run setup",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3"
+  },
+  "peerDependencies": {
+    "three": ">=0.152.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "three": "^0.187.0",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!--
+      Privacy lock. This page may only load files from, and connect to, the
+      site it was served from. It enforces "nothing leaves your device" in the
+      browser itself, and it blocks the anonymous usage metrics MediaPipe
+      otherwise sends to Google (see README → Privacy). Anyone can verify it in
+      the browser's developer tools.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Holopane tracking diagnostics: on-device face tracking in the browser." />
+    <title>Holopane · Tracking diagnostics</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Holopane <span>tracking diagnostics</span></h1>
+        <p class="lede">
+          Check that the front camera and on-device face tracking work on this device, and how fast they run.
+        </p>
+        <p class="lede"><a href="./">← Back to the demo</a></p>
+      </header>
+
+      <p id="in-app-warning" class="banner warn" hidden>
+        It looks like you opened this inside an app's built-in browser, which often blocks the camera. For the full
+        effect, open this page in Safari or Chrome.
+      </p>
+
+      <section id="intro" class="card">
+        <h2>Your camera stays on this device</h2>
+        <p>
+          Holopane uses your front camera to find where your eyes are. Every frame is processed right here in your
+          browser by Google's open-source MediaPipe. No video, images or face data are uploaded or stored.
+        </p>
+        <p class="fine">
+          This page is also locked so it can't connect to any server other than the one it came from.
+        </p>
+        <button id="start" class="primary" type="button">Start camera</button>
+      </section>
+
+      <section id="stage" class="stage" hidden>
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+        <p id="stage-status" class="stage-status" hidden></p>
+      </section>
+
+      <p id="error" class="banner error" role="alert" hidden></p>
+
+      <section id="stats" class="card" hidden>
+        <h2>Live readout</h2>
+        <dl class="stats">
+          <div><dt>Status</dt><dd id="s-status">–</dd></div>
+          <div><dt>Backend</dt><dd id="s-delegate">–</dd></div>
+          <div><dt>Camera</dt><dd id="s-camera">–</dd></div>
+          <div><dt>Tracking rate</dt><dd id="s-fps">–</dd></div>
+          <div><dt>Inference (avg / p95)</dt><dd id="s-inference">–</dd></div>
+          <div><dt>Camera → landmarks</dt><dd id="s-latency">–</dd></div>
+          <div><dt>Face found</dt><dd id="s-found">–</dd></div>
+          <div><dt>Eye spacing (flat / turn-corrected)</dt><dd id="s-spacing">–</dd></div>
+          <div><dt>Head turn</dt><dd id="s-yaw">–</dd></div>
+          <div><dt>Eyes vs camera, rough (x, y, z)</dt><dd id="s-position">–</dd></div>
+          <div><dt>Distance without turn correction</dt><dd id="s-distance-flat">–</dd></div>
+          <div><dt>Screen</dt><dd id="s-screen">–</dd></div>
+        </dl>
+        <p class="fine" id="s-note"></p>
+        <div class="actions">
+          <button id="copy" type="button">Copy results</button>
+          <a id="switch-delegate" class="button" href="?">Try other backend</a>
+          <button id="stop" type="button">Stop camera</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Head-coupled perspective after Johnny Lee (2007) · projection after Robert Kooima · tracking by MediaPipe ·
+          rendering by Three.js
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/debug/main.js"></script>
+  </body>
+</html>
