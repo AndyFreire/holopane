@@ -2,7 +2,7 @@
 
 **Turn any screen into a window.** Holopane uses the front camera to find where your eyes are, then renders your 3D scene from exactly that viewpoint. Move your head and objects seem to sit behind the glass, or float in front of it. It runs in the browser on laptops and phones, with no extra hardware, no backend and no API keys.
 
-**Live demo:** https://andyfreire.github.io/holopane/ · **Minimal example:** https://andyfreire.github.io/holopane/examples/minimal.html
+**Live demo:** https://andyfreire.github.io/holopane/ 
 
 > Tip: close one eye. With both eyes open, your brain can tell the screen is flat; with one, motion is the only depth cue, and the illusion is much stronger.
 
